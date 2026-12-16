@@ -1,6 +1,8 @@
 package com.example.BirthdayApp.service;
 
 import com.example.BirthdayApp.model.Contact;
+import com.example.BirthdayApp.repository.ContactRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -9,15 +11,25 @@ import java.util.List;
 
 @Service
 public class BirthdayService {
-    private final ContactService contactService;
+    private final ContactRepository contactRepository;
+//    @Autowired
+//    private JavaMailSender mailSender;
 
-    public BirthdayService(ContactService contactService) {
-        this.contactService = contactService;
+
+    @Autowired
+    public BirthdayService(ContactRepository contactRepository) {
+        this.contactRepository = contactRepository;
     }
 
-    @Scheduled(cron = "0 0 9 * * *")
+    @Scheduled(cron = "0 0 10 * * ?")
     public void sendBirthdayGreetings() {
-        List<Contact> allContacts = contactService.getAllContacts();
+
+    }
+
+    @Scheduled(cron = "0 0 10 * * ?")
+    public void sendBirthdayGreetingsCMD() {
+
+        List<Contact> allContacts = contactRepository.findAll();
         LocalDate today = LocalDate.now();
 
         for(Contact contact : allContacts){

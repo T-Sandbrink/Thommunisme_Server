@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.example.BirthdayApp"},{"l":"com.example.BirthdayApp.controller"},{"l":"com.example.BirthdayApp.model"},{"l":"com.example.BirthdayApp.repository"},{"l":"com.example.BirthdayApp.service"}];updateSearchResults();

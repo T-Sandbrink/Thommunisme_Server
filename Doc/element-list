@@ -1,0 +1,5 @@
+com.example.BirthdayApp
+com.example.BirthdayApp.controller
+com.example.BirthdayApp.model
+com.example.BirthdayApp.repository
+com.example.BirthdayApp.service

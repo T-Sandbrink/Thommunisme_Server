@@ -1,43 +1,39 @@
 package com.example.BirthdayApp.controller;
 
 import com.example.BirthdayApp.model.Contact;
-import com.example.BirthdayApp.service.ContactService;
+import com.example.BirthdayApp.repository.ContactRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("api/contacts")
 public class ContactController {
 
-    private final ContactService contactService;
-
     @Autowired
-    public ContactController(ContactService contactService){
-        this.contactService = contactService;
-    }
+    private ContactRepository contactRepository;
 
     @GetMapping
-    public List<Contact> getAllContacts(){
-        return contactService.getAllContacts();
+    public List<Contact> getAllContacts() {
+        return contactRepository.findAll();
     }
 
+    @GetMapping("/{id}")
     public ResponseEntity<Contact> getContactById(@PathVariable Long id) {
-        Contact contact = contactService.getContactById(id);
-
-        if (contact != null) {
-            return new ResponseEntity<>(contact, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        return contactRepository.findById(id)
+                .map(contact -> new ResponseEntity<>(contact, HttpStatus.OK))
+                .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
     @PostMapping
-    public ResponseEntity<Contact> createContact(@RequestBody Contact contact){
-        Contact newContact = contactService.addContact(contact);
-        return new ResponseEntity<>(newContact, HttpStatus.CREATED);
+    public Contact createContact(@Valid @RequestBody Contact contact) {
+        Contact savedContact = contactRepository.save(contact);
+        return new ResponseEntity<>(savedContact, HttpStatus.CREATED).getBody();
     }
 }
